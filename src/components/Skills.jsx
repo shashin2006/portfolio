@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import {
   BrainCircuit,
@@ -9,10 +8,10 @@ import {
   Server,
   Wrench,
 } from 'lucide-react';
-import { SKILL_GROUPS } from '../data/portfolioData';
-import { SectionHeading } from './SectionHeading';
+import { SKILL_GROUPS } from '../data/portfolioData.js';
+import { SectionHeading } from './SectionHeading.jsx';
 
-const iconByGroup: Record<string, React.ReactNode> = {
+const iconByGroup = {
   languages: <Code2 className="h-4 w-4" />,
   genai: <BrainCircuit className="h-4 w-4" />,
   backend: <Server className="h-4 w-4" />,
@@ -22,7 +21,7 @@ const iconByGroup: Record<string, React.ReactNode> = {
   tools: <Wrench className="h-4 w-4" />,
 };
 
-export const Skills: React.FC = () => {
+export const Skills = () => {
   return (
     <section
       id="skills"

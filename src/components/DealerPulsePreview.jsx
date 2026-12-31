@@ -1,11 +1,10 @@
-import React from 'react';
 import { ArrowRight, Database, FileDown, ShieldCheck, Sparkles } from 'lucide-react';
 
 /**
  * Clean architectural visual preview for DealerPulse until project screenshots are uploaded.
  * Clearly labeled as an Architecture Preview so no UI is presented as a fake screenshot.
  */
-export const DealerPulsePreview: React.FC = () => {
+export const DealerPulsePreview = () => {
   return (
     <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-[#0c1d38] p-4 text-slate-100 sm:p-5">
       {/* Subtle grid texture */}

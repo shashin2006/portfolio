@@ -1,24 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FileText, Menu, Moon, Sun, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { NAV_ITEMS, PROFILE } from '../data/portfolioData';
+import { NAV_ITEMS, PROFILE } from '../data/portfolioData.js';
 import {
-  ThemeMode,
   useActiveSection,
   useBodyScrollLock,
   useEscapeKey,
   useScrollProgress,
-} from '../hooks/usePortfolioHooks';
-
-interface NavbarProps {
-  theme: ThemeMode;
-  onToggleTheme: () => void;
-  onOpenResume: () => void;
-}
+} from '../hooks/usePortfolioHooks.js';
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
-export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, onOpenResume }) => {
+export const Navbar = ({ theme, onToggleTheme, onOpenResume }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const activeId = useActiveSection(SECTION_IDS);

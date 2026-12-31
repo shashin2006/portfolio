@@ -1,10 +1,9 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Award, BookOpen, Users } from 'lucide-react';
-import { CERTIFICATIONS, LEADERSHIP } from '../data/portfolioData';
-import { SectionHeading } from './SectionHeading';
+import { CERTIFICATIONS, LEADERSHIP } from '../data/portfolioData.js';
+import { SectionHeading } from './SectionHeading.jsx';
 
-export const Credentials: React.FC = () => {
+export const Credentials = () => {
   return (
     <section id="credentials" className="border-t border-line py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

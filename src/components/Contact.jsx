@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Check,
@@ -10,19 +10,19 @@ import {
   Phone,
   Send,
 } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
-import { GitHubIcon, LeetCodeIcon, LinkedInIcon } from './Icons';
-import { SectionHeading } from './SectionHeading';
+import { PROFILE } from '../data/portfolioData.js';
+import { GitHubIcon, LeetCodeIcon, LinkedInIcon } from './Icons.jsx';
+import { SectionHeading } from './SectionHeading.jsx';
 
-export const Contact: React.FC = () => {
-  const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
+export const Contact = () => {
+  const [copiedField, setCopiedField] = useState(null);
   const [name, setName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [sentNotice, setSentNotice] = useState(false);
 
-  const handleCopy = async (value: string, field: 'email' | 'phone') => {
+  const handleCopy = async (value, field) => {
     try {
       await navigator.clipboard.writeText(value);
       setCopiedField(field);
@@ -32,7 +32,7 @@ export const Contact: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     setError('');
     setSentNotice(false);
@@ -51,7 +51,7 @@ export const Contact: React.FC = () => {
     setSentNotice(true);
   };
 
-  const getIcon = (id: string) => {
+  const getIcon = (id) => {
     switch (id) {
       case 'linkedin':
         return <LinkedInIcon className="h-4 w-4" />;

@@ -1,24 +1,19 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Download, Eye, Mail, MapPin } from 'lucide-react';
-import { IMPACT_METRICS, PROFILE } from '../data/portfolioData';
-import { GitHubIcon, LeetCodeIcon, LinkedInIcon } from './Icons';
-
-interface HeroProps {
-  onOpenResume: () => void;
-}
+import { IMPACT_METRICS, PROFILE } from '../data/portfolioData.js';
+import { GitHubIcon, LeetCodeIcon, LinkedInIcon } from './Icons.jsx';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 18 },
   visible: (delay = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] },
   }),
 };
 
-export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
-  const getSocialIcon = (id: string) => {
+export const Hero = ({ onOpenResume }) => {
+  const getSocialIcon = (id) => {
     switch (id) {
       case 'linkedin':
         return <LinkedInIcon className="h-4 w-4" />;

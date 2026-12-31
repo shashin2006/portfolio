@@ -1,10 +1,9 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, CheckCircle2, MapPin, TrendingUp } from 'lucide-react';
-import { EXPERIENCE } from '../data/portfolioData';
-import { SectionHeading } from './SectionHeading';
+import { EXPERIENCE } from '../data/portfolioData.js';
+import { SectionHeading } from './SectionHeading.jsx';
 
-export const Experience: React.FC = () => {
+export const Experience = () => {
   return (
     <section
       id="experience"

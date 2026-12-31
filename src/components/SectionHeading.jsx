@@ -1,19 +1,6 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 
-interface SectionHeadingProps {
-  index: string;
-  eyebrow: string;
-  title: string;
-  description?: string;
-}
-
-export const SectionHeading: React.FC<SectionHeadingProps> = ({
-  index,
-  eyebrow,
-  title,
-  description,
-}) => (
+export const SectionHeading = ({ index, eyebrow, title, description }) => (
   <motion.div
     initial={{ opacity: 0, y: 16 }}
     whileInView={{ opacity: 1, y: 0 }}

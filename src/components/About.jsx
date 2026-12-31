@@ -1,10 +1,9 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Briefcase, GraduationCap, MapPin, Target } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
-import { SectionHeading } from './SectionHeading';
+import { PROFILE } from '../data/portfolioData.js';
+import { SectionHeading } from './SectionHeading.jsx';
 
-export const About: React.FC = () => {
+export const About = () => {
   return (
     <section id="about" className="py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

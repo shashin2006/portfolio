@@ -1,12 +1,11 @@
-import React from 'react';
 import { ArrowUp, Mail } from 'lucide-react';
-import { NAV_ITEMS, PROFILE } from '../data/portfolioData';
-import { GitHubIcon, LeetCodeIcon, LinkedInIcon } from './Icons';
+import { NAV_ITEMS, PROFILE } from '../data/portfolioData.js';
+import { GitHubIcon, LeetCodeIcon, LinkedInIcon } from './Icons.jsx';
 
-export const Footer: React.FC = () => {
+export const Footer = () => {
   const year = new Date().getFullYear();
 
-  const getIcon = (id: string) => {
+  const getIcon = (id) => {
     switch (id) {
       case 'linkedin':
         return <LinkedInIcon className="h-4 w-4" />;
@@ -45,7 +44,7 @@ export const Footer: React.FC = () => {
 
         <div className="flex flex-col items-start justify-between gap-4 border-t border-line pt-6 sm:flex-row sm:items-center">
           <p className="text-xs text-ink-muted">
-            © {year} {PROFILE.name}. Built with React, TypeScript &amp; Tailwind CSS.
+            © {year} {PROFILE.name}. Built with React, JavaScript &amp; Tailwind CSS.
           </p>
 
           <div className="flex items-center gap-2">

@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
 
-export type ThemeMode = 'light' | 'dark';
-
-export function useTheme(): [ThemeMode, () => void] {
-  const [theme, setTheme] = useState<ThemeMode>(() => {
+export function useTheme() {
+  const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'light';
     try {
       const saved = window.localStorage.getItem('portfolio-theme');
@@ -35,13 +33,13 @@ export function useTheme(): [ThemeMode, () => void] {
   return [theme, toggleTheme];
 }
 
-export function useActiveSection(sectionIds: readonly string[]): string {
-  const [activeId, setActiveId] = useState<string>('');
+export function useActiveSection(sectionIds) {
+  const [activeId, setActiveId] = useState('');
 
   useEffect(() => {
     const elements = sectionIds
       .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+      .filter((el) => el !== null);
 
     if (elements.length === 0) return;
 
@@ -82,7 +80,7 @@ export function useActiveSection(sectionIds: readonly string[]): string {
   return activeId;
 }
 
-export function useScrollProgress(): number {
+export function useScrollProgress() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -107,10 +105,10 @@ export function useScrollProgress(): number {
   return progress;
 }
 
-export function useEscapeKey(active: boolean, onEscape: () => void): void {
+export function useEscapeKey(active, onEscape) {
   useEffect(() => {
     if (!active) return;
-    const onKeyDown = (event: KeyboardEvent) => {
+    const onKeyDown = (event) => {
       if (event.key === 'Escape') {
         onEscape();
       }
@@ -120,7 +118,7 @@ export function useEscapeKey(active: boolean, onEscape: () => void): void {
   }, [active, onEscape]);
 }
 
-export function useBodyScrollLock(locked: boolean): void {
+export function useBodyScrollLock(locked) {
   useEffect(() => {
     if (!locked) return;
     const original = document.body.style.overflow;

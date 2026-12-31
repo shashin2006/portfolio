@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { About } from './components/About';
-import { Contact } from './components/Contact';
-import { Credentials } from './components/Credentials';
-import { Experience } from './components/Experience';
-import { Footer } from './components/Footer';
-import { Hero } from './components/Hero';
-import { Navbar } from './components/Navbar';
-import { Projects } from './components/Projects';
-import { ResumeModal } from './components/ResumeModal';
-import { Skills } from './components/Skills';
-import { useTheme } from './hooks/usePortfolioHooks';
+import { About } from './components/About.jsx';
+import { Contact } from './components/Contact.jsx';
+import { Credentials } from './components/Credentials.jsx';
+import { Experience } from './components/Experience.jsx';
+import { Footer } from './components/Footer.jsx';
+import { Hero } from './components/Hero.jsx';
+import { Navbar } from './components/Navbar.jsx';
+import { Projects } from './components/Projects.jsx';
+import { ResumeModal } from './components/ResumeModal.jsx';
+import { Skills } from './components/Skills.jsx';
+import { useTheme } from './hooks/usePortfolioHooks.js';
 
 export function App() {
   const [theme, toggleTheme] = useTheme();

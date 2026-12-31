@@ -1,77 +1,3 @@
-export type ProjectCategory = 'All' | 'GenAI / Agentic' | 'RAG' | 'Full Stack';
-
-export interface SocialLink {
-  id: 'linkedin' | 'github' | 'leetcode' | 'email';
-  label: string;
-  handle: string;
-  href: string;
-}
-
-export interface ImpactMetric {
-  value: string;
-  label: string;
-  context: string;
-}
-
-export interface ExperienceItem {
-  id: string;
-  role: string;
-  company: string;
-  division?: string;
-  location: string;
-  period: string;
-  type: string;
-  highlights: {
-    text: string;
-    metric?: string;
-  }[];
-  tags: string[];
-}
-
-export interface ProjectItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  categories: Exclude<ProjectCategory, 'All'>[];
-  featured?: boolean;
-  summary: string;
-  highlights: string[];
-  metrics: {
-    value: string;
-    label: string;
-  }[];
-  techStack: string[];
-  imageUrl?: string;
-  imageAlt?: string;
-  imageFit?: 'cover' | 'contain';
-  imageBg?: string;
-  /** Used for bespoke product/architecture preview when no screenshot is uploaded yet */
-  previewKind?: 'dealerpulse';
-  /** Optional links — populate easily once ready */
-  githubUrl?: string;
-  liveUrl?: string;
-}
-
-export interface SkillGroup {
-  id: string;
-  title: string;
-  description: string;
-  skills: string[];
-}
-
-export interface CertificationItem {
-  title: string;
-  issuer: string;
-  kind: 'Certification' | 'Course';
-  detail?: string;
-}
-
-export interface LeadershipItem {
-  role: string;
-  organization: string;
-  period?: string;
-}
-
 export const PROFILE = {
   name: 'Shashin R',
   initials: 'SR',
@@ -125,10 +51,10 @@ export const PROFILE = {
       handle: 'shashinrajkumar@gmail.com',
       href: 'mailto:shashinrajkumar@gmail.com',
     },
-  ] as SocialLink[],
+  ],
 };
 
-export const IMPACT_METRICS: ImpactMetric[] = [
+export const IMPACT_METRICS = [
   {
     value: '2.93%',
     label: 'Forecast MAPE',
@@ -151,7 +77,7 @@ export const IMPACT_METRICS: ImpactMetric[] = [
   },
 ];
 
-export const EXPERIENCE: ExperienceItem[] = [
+export const EXPERIENCE = [
   {
     id: 'ford-gtbc',
     role: 'SDE Intern',
@@ -192,14 +118,14 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
 ];
 
-export const PROJECT_CATEGORIES: ProjectCategory[] = [
+export const PROJECT_CATEGORIES = [
   'All',
   'GenAI / Agentic',
   'RAG',
   'Full Stack',
 ];
 
-export const PROJECTS: ProjectItem[] = [
+export const PROJECTS = [
   {
     id: 'dealerpulse',
     title: 'DealerPulse',
@@ -265,7 +191,7 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const SKILL_GROUPS: SkillGroup[] = [
+export const SKILL_GROUPS = [
   {
     id: 'languages',
     title: 'Languages',
@@ -310,7 +236,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
-export const CERTIFICATIONS: CertificationItem[] = [
+export const CERTIFICATIONS = [
   {
     title: 'Certified System Administrator (CSA)',
     issuer: 'ServiceNow',
@@ -328,7 +254,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
   },
 ];
 
-export const LEADERSHIP: LeadershipItem[] = [
+export const LEADERSHIP = [
   {
     role: 'Vice Treasurer',
     organization: 'CSI Student Chapter',
@@ -347,4 +273,4 @@ export const NAV_ITEMS = [
   { id: 'skills', label: 'Skills' },
   { id: 'credentials', label: 'Credentials' },
   { id: 'contact', label: 'Contact' },
-] as const;
+];

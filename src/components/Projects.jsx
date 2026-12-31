@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -7,20 +7,15 @@ import {
   Layers,
   X,
 } from 'lucide-react';
-import {
-  PROJECT_CATEGORIES,
-  PROJECTS,
-  ProjectCategory,
-  ProjectItem,
-} from '../data/portfolioData';
-import { useBodyScrollLock, useEscapeKey } from '../hooks/usePortfolioHooks';
-import { DealerPulsePreview } from './DealerPulsePreview';
-import { GitHubIcon } from './Icons';
-import { SectionHeading } from './SectionHeading';
+import { PROJECT_CATEGORIES, PROJECTS } from '../data/portfolioData.js';
+import { useBodyScrollLock, useEscapeKey } from '../hooks/usePortfolioHooks.js';
+import { DealerPulsePreview } from './DealerPulsePreview.jsx';
+import { GitHubIcon } from './Icons.jsx';
+import { SectionHeading } from './SectionHeading.jsx';
 
-export const Projects: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('All');
-  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+export const Projects = () => {
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [activeProject, setActiveProject] = useState(null);
 
   useBodyScrollLock(Boolean(activeProject));
   useEscapeKey(Boolean(activeProject), () => setActiveProject(null));
@@ -32,7 +27,7 @@ export const Projects: React.FC = () => {
     );
   }, [selectedCategory]);
 
-  const renderVisual = (project: ProjectItem) => {
+  const renderVisual = (project) => {
     if (project.imageUrl) {
       return (
         <div

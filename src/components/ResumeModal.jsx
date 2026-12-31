@@ -1,15 +1,9 @@
-import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Download, ExternalLink, FileText, X } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
-import { useBodyScrollLock, useEscapeKey } from '../hooks/usePortfolioHooks';
+import { PROFILE } from '../data/portfolioData.js';
+import { useBodyScrollLock, useEscapeKey } from '../hooks/usePortfolioHooks.js';
 
-interface ResumeModalProps {
-  open: boolean;
-  onClose: () => void;
-}
-
-export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
+export const ResumeModal = ({ open, onClose }) => {
   useBodyScrollLock(open);
   useEscapeKey(open, onClose);
 
